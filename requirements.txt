@@ -7,6 +7,9 @@ scipy>=1.15
 matplotlib>=3.10
 seaborn>=0.13.2
 
+# Machine learning
+scikit-learn>=1.7
+
 # Running the notebooks
 ipykernel>=6.29
 
