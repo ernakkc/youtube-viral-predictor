@@ -1,0 +1,14 @@
+# Data analysis
+numpy>=1.26
+pandas>=2.3
+scipy>=1.15
+
+# Visualization
+matplotlib>=3.10
+seaborn>=0.13.2
+
+# Running the notebooks
+ipykernel>=6.29
+
+# Downloading the dataset (installDataset.ipynb)
+kagglehub[pandas-datasets]>=1.0
