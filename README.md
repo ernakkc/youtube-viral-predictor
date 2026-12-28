@@ -65,16 +65,16 @@ Channel with 1,500,000 subscribers: {'probability': 0.553, 'viral': True}
 Channel with 50,000 subscribers:    {'probability': 0.002, 'viral': False}
 ```
 
-[app.py](app.py) is a small API for the same model. It needs two more packages:
+[app.py](app.py) runs a simple web page ([index.html](index.html)) and a small API for the same model. It needs two more packages:
 
 ```bash
 pip install fastapi uvicorn
 uvicorn app:app --reload
 ```
 
-Then open http://127.0.0.1:8000/docs and try the `/predict` endpoint in your browser.
+Then open http://127.0.0.1:8000, enter the information about a video and click **Predict**. The API page is at http://127.0.0.1:8000/docs.
 
-The API asks for all the before-upload information, but the model uses only `subscriber_count` and `thumbnail_face`. Changing the other values does not change the result.
+The page asks for all the before-upload information, but the model uses only `subscriber_count` and `thumbnail_face`. Changing the other values does not change the result.
 
 ## Results (test set, 2,400 videos)
 

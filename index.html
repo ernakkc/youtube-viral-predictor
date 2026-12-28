@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Viral Predictor</title>
+<style>
+  body { font-family: system-ui, sans-serif; color: #22242a; background: #f2f3f5; margin: 0; padding: 48px 16px; }
+  main { max-width: 440px; margin: 0 auto; background: #fff; padding: 32px; border-radius: 12px; }
+  h1 { font-size: 26px; margin: 0 0 8px; }
+  p { color: #5a606b; line-height: 1.5; margin: 0; }
+  label { display: block; font-weight: 600; margin-top: 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .grid label { margin-top: 16px; }
+  h2 { font-size: 17px; margin: 32px 0 4px; }
+  input[type=number], select { box-sizing: border-box; width: 100%; margin-top: 8px; padding: 12px; font-size: 18px; border: 1px solid #8a919c; border-radius: 8px; background: #fff; color: inherit; font-family: inherit; height: 48px; }
+  input[type=checkbox] { width: 18px; height: 18px; margin: 0 8px 0 0; vertical-align: -3px; }
+  button { width: 100%; margin-top: 24px; padding: 14px; font-size: 17px; font-weight: 600; color: #fff; background: #c9302c; border: 0; border-radius: 8px; cursor: pointer; }
+  button:hover { background: #a82824; }
+  #result { margin-top: 28px; min-height: 120px; }
+  #answer { font-size: 28px; font-weight: 700; color: #22242a; }
+  #bar { height: 12px; margin: 12px 0; background: #e3e5e9; border-radius: 6px; overflow: hidden; }
+  #fill { height: 100%; width: 0; background: #c9302c; transition: width .3s; }
+</style>
+</head>
+<body>
+<main>
+  <h1>YouTube Viral Predictor</h1>
+  <p>Will this video go viral? Enter what you know before upload.</p>
+
+  <form id="form">
+    <label for="subscribers">Subscribers of the channel</label>
+    <input id="subscribers" type="number" min="0" step="1" value="1500000" required>
+    <label><input id="face" type="checkbox" checked>There is a face in the thumbnail</label>
+
+    <h2>Other information</h2>
+    <p>The final model does not use these values, because they did not improve it. Changing them does not change the result.</p>
+    <div class="grid">
+      <div><label for="category">Category</label><select id="category"><option value="beauty">Beauty</option><option value="comedy">Comedy</option><option value="cooking">Cooking</option><option value="diy">DIY</option><option value="education">Education</option><option value="finance">Finance</option><option value="fitness">Fitness</option><option value="gaming">Gaming</option><option value="music" selected>Music</option><option value="news">News</option><option value="science">Science</option><option value="sports">Sports</option><option value="tech">Tech</option><option value="travel">Travel</option><option value="vlog">Vlog</option></select></div>
+      <div><label for="duration">Duration (seconds)</label><input id="duration" type="number" min="1" step="1" value="240" required></div>
+      <div><label for="day">Upload day</label><select id="day"><option value="mon">Monday</option><option value="tue">Tuesday</option><option value="wed">Wednesday</option><option value="thu">Thursday</option><option value="fri" selected>Friday</option><option value="sat">Saturday</option><option value="sun">Sunday</option></select></div>
+      <div><label for="hour">Upload hour (0-23)</label><input id="hour" type="number" min="0" max="23" step="1" value="18" required></div>
+      <div><label for="title">Title length</label><input id="title" type="number" min="0" step="1" value="50" required></div>
+      <div><label for="tags">Number of tags</label><input id="tags" type="number" min="0" step="1" value="15" required></div>
+      <div><label for="description">Description length</label><input id="description" type="number" min="0" step="1" value="400" required></div>
+    </div>
+    <button>Predict</button>
+  </form>
+
+  <div id="result" aria-live="polite">
+    <div id="answer"></div>
+    <div id="bar"><div id="fill"></div></div>
+    <p id="details"></p>
+  </div>
+</main>
+
+<script>
+  const get = id => document.getElementById(id);
+
+  async function predict(event) {
+    event.preventDefault();
+    const number = id => Number(get(id).value);
+    const video = {subscriber_count: number("subscribers"), thumbnail_face: get("face").checked ? 1 : 0,
+                   category: get("category").value, duration_sec: number("duration"), upload_day: get("day").value,
+                   upload_hour: number("hour"), title_length: number("title"), tags_count: number("tags"),
+                   description_length: number("description")};
+    try {
+      const response = await fetch("/predict", {method: "POST", headers: {"Content-Type": "application/json"},
+                                                body: JSON.stringify(video)});
+      if (!response.ok) throw new Error(response.status);
+      const result = await response.json();
+      const percent = (100 * result.probability).toFixed(1) + "%";
+      get("answer").textContent = result.viral ? "Viral" : "Not viral";
+      get("fill").style.width = percent;
+      get("details").textContent = `Probability: ${percent}. The model says "viral" from 35%.`;
+    } catch {
+      get("answer").textContent = "No prediction";
+      get("fill").style.width = "0";
+      get("details").textContent = "Please check that the server is running and try again.";
+    }
+  }
+
+  get("form").addEventListener("submit", predict);
+</script>
+</body>
+</html>
