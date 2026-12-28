@@ -26,7 +26,7 @@ class Video(BaseModel):
     upload_day: Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
     tags_count: int = Field(ge=0)
     description_length: int = Field(ge=0)
-    subscriber_count: int = Field(ge=0)
+    subscriber_count: int = Field(ge=0, le=1_000_000_000)
 
 
 @app.get("/", include_in_schema=False)
