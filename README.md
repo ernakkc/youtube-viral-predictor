@@ -94,7 +94,7 @@ The page asks for all the before-upload information, but the model uses only `su
 1. **Channel size matters most.** The viral rate is almost 0% for the smallest 10% of the channels and 82% for the biggest 10%.
 2. **Category is misleading.** 58% of the music videos are viral, but only 7% of the vlogs. When we compare channels of the same size, this difference disappears: music channels are simply bigger. The same is true for video duration.
 3. **A face in the thumbnail has a small but stable relation with going viral** (22.7% against 18.2%). It stays when we compare channels of the same size.
-4. **We found no clear relation** for upload day, upload hour and title length.
+4. **We found no clear relation** for upload day, upload hour and title length. The number of tags has a very small real effect (about 7% more views for 10 more tags), but it does not improve the model.
 5. **Complex models did not help.** After tuning, random forest, gradient boosting and KNN did not beat a logistic regression with two features.
 6. **Leakage makes the results look too good.** With the columns known after upload, PR-AUC is 1.00. Without them, the same model gets 0.71.
 
