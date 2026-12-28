@@ -34,7 +34,7 @@ pip install -r requirements.txt
 
 ## How to run
 
-Open the folder in VS Code with the Jupyter extension, select the `.venv` kernel, and run the notebooks from 0 to 11, in order. In our test, all 12 notebooks ran in about 5 minutes. `10-model-comparison.ipynb` is the slowest (about 3 minutes). The data is already in the repository, so you do not need `installDataset.ipynb`.
+Open the folder in VS Code with the Jupyter extension, select the `.venv` kernel, and run the notebooks from 0 to 11, in order. In our test, these 12 notebooks ran in about 5 minutes. `10-model-comparison.ipynb` is the slowest (about 3 minutes). The data is already in the repository, so you do not need `installDataset.ipynb`.
 
 | Notebook | What does it do? |
 |---|---|
@@ -50,6 +50,31 @@ Open the folder in VS Code with the Jupyter extension, select the `.venv` kernel
 | [9-feature-selection](9-feature-selection.ipynb) | Selects 2 of 13 candidate features |
 | [10-model-comparison](10-model-comparison.ipynb) | Compares six types of models, tunes them, chooses the threshold |
 | [11-final-evaluation](11-final-evaluation.ipynb) | Final evaluation on the test set |
+| [regression](regression.ipynb) | Extra: predicts the number of views with linear regression (R² 0.660 on the log scale) |
+
+## Try the model
+
+[predict.py](predict.py) loads the saved model and predicts two example videos:
+
+```bash
+python predict.py
+```
+
+```text
+Channel with 1,500,000 subscribers: {'probability': 0.553, 'viral': True}
+Channel with 50,000 subscribers:    {'probability': 0.002, 'viral': False}
+```
+
+[app.py](app.py) is a small API for the same model. It needs two more packages:
+
+```bash
+pip install fastapi uvicorn
+uvicorn app:app --reload
+```
+
+Then open http://127.0.0.1:8000/docs and try the `/predict` endpoint in your browser.
+
+The API asks for all the before-upload information, but the model uses only `subscriber_count` and `thumbnail_face`. Changing the other values does not change the result.
 
 ## Results (test set, 2,400 videos)
 
